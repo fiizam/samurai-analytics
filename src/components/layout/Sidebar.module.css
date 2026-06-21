@@ -1,0 +1,299 @@
+.sidebar {
+  height: 100vh;
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-subtle);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  overflow: visible; /* Needed for the edge toggle button to break out */
+  transition: width 0.4s ease, transform 0.4s ease;
+  will-change: width, transform;
+  white-space: nowrap;
+}
+
+.sidebarCollapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.sidebarExpanded {
+  width: var(--sidebar-expanded-width);
+}
+
+/* MOBILE STATE */
+.mobileSidebar {
+  width: var(--sidebar-expanded-width) !important;
+}
+
+.mobileSidebarHidden {
+  transform: translateX(-100%);
+}
+
+.mobileSidebar .logoText,
+.mobileSidebar .navText,
+.mobileSidebar .profileInfo,
+.mobileSidebar .profileChevron,
+.mobileSidebar .groupLabel {
+  opacity: 1 !important;
+}
+
+.mobileSidebar .navItem::before {
+  width: 100% !important;
+}
+
+/* INNER CONTAINER */
+.inner {
+  width: var(--sidebar-expanded-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- EDGE TOGGLE BUTTON --- */
+.edgeToggleBtn {
+  position: absolute;
+  top: 32px;
+  right: -12px; /* Overlaps the right border */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  z-index: 60;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.edgeToggleBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-tertiary);
+  transform: scale(1.1);
+}
+
+/* Since it's inside .inner which is static, it positions relative to .sidebar */
+.inner {
+  position: static; 
+}
+/* So edgeToggleBtn positions relative to .sidebar */
+
+/* --- LOGO --- */
+.logoContainer {
+  padding: 1.5rem 24px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.iconWrapper {
+  min-width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--text-primary);
+  border-radius: var(--radius-md);
+  color: white;
+}
+
+.logoText {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.sidebarCollapsed .logoText {
+  opacity: 0;
+}
+
+/* --- PROFILE CARD --- */
+.profileWrapper {
+  padding: 0 16px;
+  margin-bottom: 1.5rem;
+}
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  background-color: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profileAvatar {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  margin-left: 0.75rem;
+  flex: 1;
+  transition: opacity 0.3s ease;
+}
+
+.profileName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profileSubtitle {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+}
+
+.profileChevron {
+  color: var(--text-tertiary);
+  margin-right: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.sidebarCollapsed .profileCard {
+  border-color: transparent;
+  padding: 0;
+  justify-content: center;
+}
+
+.sidebarCollapsed .profileAvatar {
+  margin: 0;
+}
+
+.sidebarCollapsed .profileInfo,
+.sidebarCollapsed .profileChevron {
+  opacity: 0;
+}
+
+/* --- SCROLLABLE NAV --- */
+.scrollableNav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupLabel {
+  padding: 0 28px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.sidebarCollapsed .groupLabel {
+  opacity: 0;
+}
+
+.navContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  width: 228px;
+  margin: 0 16px;
+  padding-left: 13px; /* 16 + 13 + 11 = 40px center */
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.navItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  z-index: -1;
+  transition: width 0.4s ease, background-color 0.4s ease;
+  will-change: width, background-color;
+}
+
+.sidebarCollapsed .navItem::before {
+  width: 48px; /* Square around icon */
+}
+
+.navItem:hover {
+  color: var(--text-primary);
+}
+
+.navItem:hover::before {
+  background-color: var(--bg-secondary);
+}
+
+/* LIGHT GREEN ACTIVE BACKGROUND (As requested from image) */
+.navItemActive {
+  color: var(--accent-blue) !important; /* Kept blue to match our theme, but light bg */
+  font-weight: 600;
+}
+
+.navItemActive::before {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+.navItemIcon {
+  min-width: 20px;
+  margin-right: 1.25rem;
+}
+
+.navText {
+  flex: 1;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.sidebarCollapsed .navText {
+  opacity: 0;
+}
